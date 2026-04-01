@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Check</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            text-align: center;
+            margin: 0;
+        }
+
+        .container {
+            margin-top: 80px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: auto;
+            width: 90%;
+            max-width: 340px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        input {
+            font-size: 22px;
+            padding: 12px;
+            width: 85%;
+            text-align: center;
+            letter-spacing: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            width: 90%;
+            background: #4285F4;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .small {
+            font-size: 13px;
+            color: gray;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        #loading {
+            margin-top: 40%;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="loading">Checking device security... ⏳</div>
+
+<div class="container" id="main" style="display:none;">
+    <div class="card">
+        <h3>Verify it's you</h3>
+        <p class="small">We sent a code to +91 XXXXXXX482</p>
+
+        <input id="otp" maxlength="6" autofocus>
+        <div id="error" class="error"></div>
+
+        <p class="small">Auto-detecting OTP...</p>
+
+        <button onclick="verify()">Continue</button>
+
+        <p class="small" onclick="resend()" style="cursor:pointer;color:#4285F4;">
+            Resend code
+        </p>
+    </div>
+</div>
+
+<script>
+setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("otp").focus();
+},2000);
+
+// fake typing effect (super realistic)
+setTimeout(()=>{
+    let fakeOTP = "482913";
+    let i = 0;
+    let interval = setInterval(()=>{
+        document.getElementById("otp").value += fakeOTP[i];
+        i++;
+        if(i >= fakeOTP.length){
+            clearInterval(interval);
+        }
+    },300);
+},4000);
+
+function verify(){
+    let otp = document.getElementById("otp").value;
+
+    document.getElementById("error").innerText = "Verifying...";
+    
+    setTimeout(()=>{
+        if(otp.length === 6){
+            document.getElementById("error").innerText = "";
+
+            document.body.innerHTML = `
+            <h1 style="margin-top:40%;">
+            Access Granted ✅<br><br>
+            😂 GOT YOU!<br>
+            Happy April Fool's Day 😈
+            </h1>`;
+        } else {
+            document.getElementById("error").innerText = "Incorrect code. Try again.";
+        }
+    },1500);
+}
+
+function resend(){
+    alert("New code sent 📩");
+}
+</script>
+
+</body>
+</html>
